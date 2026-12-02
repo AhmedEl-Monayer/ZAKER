@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: zaker
+    restart: unless-stopped
+    ports:
+      - "9400:9400"
+    environment:
+      NODE_ENV: production
+      PORT: 9400
+      DATA_DIR: /data
+      UPLOAD_DIR: /data/uploads
+      MAX_FILE_MB: ${MAX_FILE_MB:-20}
+      MAX_MEDIA_MB: ${MAX_MEDIA_MB:-100}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      APP_SECRET: ${APP_SECRET:?ضع APP_SECRET في ملف .env بجانب docker-compose.yml}
+    volumes:
+      - zaker_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9400/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  zaker_data:
