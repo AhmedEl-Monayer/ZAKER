@@ -17,17 +17,17 @@
 
 ---
 
-## الخيار المجاني تماماً — Abasthan + Turso (بدون بطاقة بنكية) ✅
+## الخيار المجاني تماماً — Back4App Containers + Turso (بدون بطاقة بنكية) ✅
 
-هذا هو الحل الموصى به لو تريد استضافة **مجانية فعلاً بدون أي بطاقة**. البيانات والملفات تُحفظ في قاعدة سحابية مجانية، لذلك لا تحتاج قرصاً دائماً.
+هذا هو الحل المستخدم للنسخة المنشورة: <https://zaker-x1sbdmkz.back4.app>. استضافة Docker مجانية بدون بطاقة، والبيانات والملفات كلها في قاعدة Turso السحابية، لذلك لا تحتاج قرصاً دائماً.
 
 | الجزء | الدور | المجانية |
 |---|---|---|
 | **GitHub** | حفظ الكود وتشغيل مهمة الإيقاظ | مجاني، بدون بطاقة |
-| **Abasthan** | تشغيل الموقع + HTTPS + رابط مجاني `*.abasthan.app` | أول تطبيق مجاني بشكل دائم، بدون بطاقة |
+| **Back4App Containers** | تشغيل الموقع + HTTPS + رابط مجاني `*.back4.app` | حاوية واحدة، 0.25 vCPU و256MB و100GB نقل، بدون بطاقة |
 | **Turso** | قاعدة البيانات والملفات المرفوعة | 5 جيجا + 500 مليون قراءة/شهر، بدون بطاقة |
 
-> Abasthan يشغّل Node 22 مباشرةً، ويدعم المتغيرات السرية وHTTPS. لو ظهر في أي خطوة طلب بطاقة، قف فوراً ولا تُكمل — المفروض ما بيحصلش.
+> الخطة المجانية من Back4App كافية لمجموعة مواد واحدة بصفّ دراسي. لا ترفع عدد النسخ (Replica) عن 1. لو ظهر طلب بطاقة في أي خطوة، قف ولا تُكمل.
 
 ### 1) أنشئ حساب GitHub
 افتح <https://github.com/signup> وسجّل بالبريد الإلكتروني. مجاني تماماً وبدون بطاقة.
@@ -41,18 +41,17 @@
    - `TURSO_AUTH_TOKEN` — رمز الوصول (اعمل **Create token** إن لم يظهر).
 
 ### 3) ارفع الكود إلى GitHub
-أنشئ مستودعاً جديداً (Repository) وارفع محتويات هذا المجلد إليه. ملف `.gitignore` يستبعد تلقائياً `node_modules` و`data` و`uploads` و`.env`. تأكد أن `package.json` و`render.yaml` ظهروا في **أول صفحة** للمستودع، مش داخل مجلد إضافي.
+أنشئ مستودعاً جديداً (Repository) وارفع محتويات هذا المجلد إليه. ملف `.gitignore` يستبعد تلقائياً `node_modules` و`data` و`uploads` و`.env`. تأكد أن `package.json` و`Dockerfile` ظهروا في **أول صفحة** للمستودع، مش داخل مجلد إضافي.
 
-### 4) أنشئ الموقع على Abasthan
-1. افتح <https://dashboard.abasthan.com> وسجّل بحساب GitHub.
-2. **+ Create App → Web Service**.
-3. اختر GitHub، ثم المستودع والـ branch الذي رفعت عليه الكود.
-4. اضبط:
-   - **App Language & Version:** `Node.js 22`
-   - **Build Command:** `npm ci --include=dev && npm run build`
-   - **Start Command:** `npm start`
-   - **Instance / Plan:** `Free`
-5. في تبويب **Environment Variables** أضف:
+### 4) أنشئ Web Deployment على Back4App
+1. افتح <https://containers.back4app.com> وسجّل بحساب GitHub.
+2. ثبّت تطبيق **Back4App Containers** على مستودعك (اختر **Only select repositories** ثم `ZAKER`).
+3. **+ New Web Deployment → GitHub repository** واختر المستودع والفرع `main`.
+4. في **Build & run** اختر:
+   - **Build Method:** `Dockerfile`
+   - **Port:** `9400`
+   - **Health check:** `/api/health`
+5. في **Deploy settings** اختر خطة **Free**، ثم أضف المتغيرات (يمكنك لصقها مرة واحدة بزر **Paste .env**):
 
 | الاسم | القيمة |
 |---|---|
@@ -60,19 +59,38 @@
 | `TURSO_DATABASE_URL` | الرابط الذي نسخته من Turso |
 | `TURSO_AUTH_TOKEN` | الرمز الذي نسخته من Turso |
 | `DEVELOPER_PASSWORD` | كلمة مرور قوية تختارها أنت |
-| `APP_SECRET` | سر قوي وثابت ولّده مرة واحدة (طريقة التوليد في قسم Railway أدناه) |
+| `APP_SECRET` | سر قوي وثابت ولّده مرة واحدة |
 | `MAX_FILE_MB` | `10` |
 | `MAX_MEDIA_MB` | `50` (أو أقل حسب مساحة قاعدة البيانات) |
-| `ALLOWED_ORIGINS` | اتركها فاضية |
+| `PORT` | `9400` |
 
-6. اضغط **Deploy Web Service** وانتظر حتى يظهر الرابط.
+6. اضغط **Create app** وانتظر دقيقة إلى دقيقتين حتى تكتمل عملية البناء.
 
-### 5) متغير الرابط (اختياري لكن مفيد)
-في مستودع GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**
+توليد `APP_SECRET` (مرة واحدة فقط، ثم احتفظ به):
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+نسخة `.env` جاهزة للّصق:
+
+```env
+NODE_ENV=production
+TURSO_DATABASE_URL=libsql://...
+TURSO_AUTH_TOKEN=...
+DEVELOPER_PASSWORD=كلمة-مرور-قوية
+APP_SECRET=السر-الثابت
+MAX_FILE_MB=10
+MAX_MEDIA_MB=50
+PORT=9400
+```
+
+### 5) متغير الرابط (مهم للإيقاظ)
+من صفحة التطبيق اضغط **Open live app** وانسخ الرابط (مثل `https://zaker-x1sbdmkz.back4.app`). ثم في مستودع GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**
 - الاسم: `APP_URL`
-- القيمة: رابط الموقع الذي أعطاك إياه Abasthan مثل `https://zaker.abasthan.app`
+- القيمة: رابط الموقع
 
-ملف `keep-alive.yml` يفتح `/api/health` كل 10 دقائق، فيبقى الموقع مستيقظاً حتى لو الاستضافة أوقفت الخدمة بعد خمول.
+ملف `keep-alive.yml` يفتح `/api/health` كل 10 دقائق، فيقلّل احتمال دخول الحاوية في سبات بعد الخمول.
 
 ### 6) أول دخول
 افتح الرابط، ثم سجّل الدخول بحساب المطور:
@@ -92,7 +110,8 @@ turso db dump zaker > backup.sql
 ### ملاحظات مهمة
 - تعمل نسخة واحدة فقط من الموقع، لأن قاعدة البيانات لا تدعم كتابات متزامنة متعددة.
 - حد الملف العادي 10 ميجابايت (`MAX_FILE_MB`) وحد الفيديو/الصوت 50 ميجابايت (`MAX_MEDIA_MB`) لأنهما يُخزَّنان داخل قاعدة البيانات؛ خفّض القيم إن لزم.
-- بعض الاستضافات الأخرى مثل Render قد تطلب بطاقة في بعض الحالات؛ لذلك اعتمدنا Abasthan هنا لأنه لا يطلبها للتطبيق المجاني الأول.
+- لا تستخدم القرص المحلي للبيانات على Back4App: الحاوية مؤقتة، لكن Turso تحفظ كل شيء. لا تضبط `DATA_DIR` أو `UPLOAD_DIR` على مسار دائم.
+- Render قد يطلب بطاقة حتى في الخطة المجانية، لذلك لم نعتمده.
 - إذا أردت يوماً استضافة مدفوعة أقوى، انقل قاعدة البيانات إلى قرص دائم باتباع الخيار 2 أو 3 أدناه.
 
 ---
