@@ -302,13 +302,15 @@ zaker/
 
 راجع الدليل التفصيلي: **[DEPLOY.md](./DEPLOY.md)**
 
-يتضمن الخيار المجاني **Back4App Containers + Turso** (بدون بطاقة بنكية)، وخطوات Railway وRender، وسيرفر VPS مع Nginx وHTTPS، والنسخ الاحتياطي واستكشاف الأخطاء.
+يتضمن الخيار المجاني **Abasthan + Turso** (بدون بطاقة بنكية، ورابط ثابت لا يتغير)، وخطوات Railway وRender، وسيرفر VPS مع Nginx وHTTPS، والنسخ الاحتياطي واستكشاف الأخطاء.
 
-1. استخدم **Back4App Containers + Turso** للحصول على استضافة مجانية بدون بطاقة (Docker + HTTPS + رابط `*.back4.app`).
+1. استخدم **Abasthan + Turso** للحصول على استضافة مجانية بدون بطاقة (Node + HTTPS + رابط ثابت `*.abasthan.app`).
 2. البناء: `npm ci --include=dev && npm run build`، والتشغيل: `npm start`، والمنفذ: `9400`، وفحص الصحة: `/api/health`.
 3. أضف `NODE_ENV=production`، و`TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN` من Turso، و`DEVELOPER_PASSWORD`، و`APP_SECRET` ثابتاً، و`PORT=9400`.
-4. HTTPS مفعّل تلقائياً في Back4App (إلزامي للكوكي الآمن و SSE).
+4. HTTPS مفعّل تلقائياً في Abasthan (إلزامي للكوكي الآمن و SSE).
 5. شغّل نسخة واحدة فقط (Replica = 1) لأن SQLite لا يدعم كتابات متزامنة متعددة.
-6. أضف متغير المستودع `APP_URL` في GitHub ليقوم `keep-alive.yml` بفتح `/api/health` كل 10 دقائق.
+6. أضف متغير المستودع `APP_URL` في GitHub ليقوم `keep-alive.yml` بفتح `/api/health` كل 5 دقائق ويمنع نوم التطبيق.
 
-> النسخة المنشورة حالياً: <https://zaker-fslvqht5.back4.app>
+> النسخة المنشورة حالياً: <https://cook-pleasant-whale.abasthan.app>
+>
+> رابط نشر ثابت إضافي (تحويل): <https://ahmedel-monayer.github.io/ZAKER/>

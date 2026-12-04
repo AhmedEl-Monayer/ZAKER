@@ -1,6 +1,12 @@
 # Stable public link
 
-This folder provides a fixed public URL via GitHub Pages:
-https://ahmedelmonayer.github.io/ZAKER/
+The platform runs on a permanent Abasthan subdomain:
 
-It redirects to the current live Back4App deployment. If the temporary Back4App URL changes, update the URL in `docs/index.html`.
+https://cook-pleasant-whale.abasthan.app
+
+This GitHub Pages page is an alternate fixed link that redirects to it:
+
+https://ahmedel-monayer.github.io/ZAKER/
+
+Both links are permanent. The Abasthan URL does not change when the app is
+redeployed or restarted.
