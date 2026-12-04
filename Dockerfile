@@ -29,12 +29,12 @@ ENV DATA_DIR=/data \
     UPLOAD_DIR=/data/uploads \
     PORT=9400
 
-RUN mkdir -p /data/uploads
+RUN mkdir -p /data/uploads && chmod 777 /data /data/uploads
 
 EXPOSE 9400
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:9400/api/health || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT:-9400}/api/health" || exit 1
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "server/index.js"]
