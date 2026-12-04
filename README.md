@@ -311,4 +311,4 @@ zaker/
 5. شغّل نسخة واحدة فقط (Replica = 1) لأن SQLite لا يدعم كتابات متزامنة متعددة.
 6. أضف متغير المستودع `APP_URL` في GitHub ليقوم `keep-alive.yml` بفتح `/api/health` كل 10 دقائق.
 
-> النسخة المنشورة حالياً: <https://zaker-x1sbdmkz.back4.app>
+> النسخة المنشورة حالياً: <https://zaker-fslvqht5.back4.app>
