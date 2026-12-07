@@ -172,11 +172,33 @@ setInterval(() => {
   }
 }, 24 * 60 * 60 * 1000).unref?.();
 
+// الاستضافة المجانية تنيم التطبيق بعد خمول طويل، وجدولة GitHub Actions قد تتأخر ساعات.
+// لذلك يفتح الخادم صفحة الصحة على رابطه العام دورياً حتى يظل نشطاً.
+function startKeepAlive() {
+  const fallback = IS_PROD ? 'https://cook-pleasant-whale.abasthan.app' : '';
+  const target = String(process.env.KEEP_ALIVE_URL || fallback).trim().replace(/\/+$/, '');
+  if (!target) return;
+  const minutes = Math.max(Number(process.env.KEEP_ALIVE_MINUTES) || 30, 5);
+  const url = `${target}/api/health`;
+  const ping = async () => {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      if (!response.ok) console.warn(`[keepalive] ${url} -> ${response.status}`);
+    } catch (error) {
+      console.warn(`[keepalive] تعذر الوصول إلى ${url}: ${error.message}`);
+    }
+  };
+  setTimeout(ping, 60 * 1000).unref?.();
+  setInterval(ping, minutes * 60 * 1000).unref?.();
+  console.log(`[keepalive] فحص ذاتي كل ${minutes} دقيقة عبر ${url}`);
+}
+
 function onListening() {
   if (IS_PROD && !process.env.APP_SECRET) {
     console.warn('[تحذير] APP_SECRET غير مضبوط؛ يتم استخدام المفتاح المحفوظ في مجلد البيانات. ثبّته كمتغير بيئة قبل الإنتاج.');
   }
   console.log(`ZAKER API listening on http://${HOST || 'localhost'}:${PORT}${IS_PROD ? ' (production)' : ''}`);
+  startKeepAlive();
 }
 
 const server = HOST
