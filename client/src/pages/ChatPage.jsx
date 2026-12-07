@@ -54,7 +54,7 @@ export default function ChatPage() {
         )}
       />
 
-      <div className="summary-body-grid" style={{ gridTemplateColumns: 'minmax(0, 1.7fr) minmax(250px, 0.7fr)' }}>
+      <div className="summary-body-grid chat-split">
         <ChatPanel chatId={id} />
 
         <div className="col gap-16">

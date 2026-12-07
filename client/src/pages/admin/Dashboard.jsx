@@ -64,7 +64,7 @@ export default function AdminDashboard() {
         <StatCard icon={Clock3} label="بانتظار المراجعة" value={stats.pending} tone="amber" hint={`${stats.rejected} مرفوض`} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.65fr) minmax(280px, 0.85fr)', gap: 18, alignItems: 'start' }}>
+      <div className="dashboard-split">
         <div className="col gap-16">
           <div className="glass card">
             <SectionTitle

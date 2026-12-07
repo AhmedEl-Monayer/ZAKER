@@ -153,7 +153,7 @@ export default function StudentCourse() {
               <h3 style={{ fontSize: 14, fontWeight: 800 }}>تغطية الأسابيع</h3>
               <span className="tiny muted">دوس على أي أسبوع ناقص لرفع ملخصه مباشرة</span>
             </div>
-            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(74px, 1fr))', gap: 8 }}>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(84px, 1fr))', gap: 8 }}>
               {WEEKS.map((week) => {
                 const cell = coverage.find((item) => Number(item.week) === week);
                 const covered = Boolean(cell?.covered);
