@@ -65,7 +65,7 @@ app.use('/api', attachUser);
 function healthHandler(req, res) {
   try {
     get('SELECT 1 AS ok');
-    res.json({ ok: true, uptime: Math.round(process.uptime()) });
+    res.json({ ok: true, uptime: Math.round(process.uptime()), keepAlive: keepAliveMinutes || undefined });
   } catch {
     res.status(503).json({ ok: false });
   }
@@ -174,12 +174,15 @@ setInterval(() => {
 
 // الاستضافة المجانية تنيم التطبيق بعد خمول طويل، وجدولة GitHub Actions قد تتأخر ساعات.
 // لذلك يفتح الخادم صفحة الصحة على رابطه العام دورياً حتى يظل نشطاً.
+let keepAliveMinutes = 0;
+
 function startKeepAlive() {
   const fallback = IS_PROD ? 'https://cook-pleasant-whale.abasthan.app' : '';
   const target = String(process.env.KEEP_ALIVE_URL || fallback).trim().replace(/\/+$/, '');
   if (!target) return;
   const minutes = Math.max(Number(process.env.KEEP_ALIVE_MINUTES) || 30, 5);
   const url = `${target}/api/health`;
+  keepAliveMinutes = minutes;
   const ping = async () => {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
