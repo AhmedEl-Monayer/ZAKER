@@ -96,6 +96,7 @@ export function publicUser(row, extra = {}) {
     isActive: !!row.is_active,
     mustChangePassword: !!row.must_change_password,
     profileCompleted: !!row.profile_completed,
+    tutorialSeen: !!row.tutorial_seen,
     lastLoginAt: row.last_login_at,
     createdAt: row.created_at,
     ...extra

@@ -8,6 +8,7 @@ import {
 import { useAuth, homeFor } from '../context/AuthContext.jsx';
 import { useNotifications } from '../context/NotificationContext.jsx';
 import { Avatar, FullLoader, IconButton } from './ui.jsx';
+import TutorialModal from './TutorialModal.jsx';
 import { roleLabel } from '../lib/format.js';
 import { DEVELOPER_NAME, DEVELOPER_NAME_AR } from '../lib/credits.js';
 
@@ -72,12 +73,23 @@ function findTitle(pathname) {
 }
 
 export default function AppShell() {
-  const { user, logout, settings } = useAuth();
+  const { user, logout, settings, markTutorialSeen } = useAuth();
   const { unread } = useNotifications();
   const location = useLocation();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+
+  // فيديو التعريف يظهر مرة واحدة فقط للطالب بعد إنشاء حسابه وأول دخول.
+  useEffect(() => {
+    if (user?.role === 'student' && !user.tutorialSeen) setTutorialOpen(true);
+  }, [user?.id, user?.role, user?.tutorialSeen]);
+
+  const closeTutorial = () => {
+    setTutorialOpen(false);
+    markTutorialSeen();
+  };
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -192,6 +204,10 @@ export default function AppShell() {
           </Suspense>
         </main>
       </div>
+
+      {user.role === 'student' ? (
+        <TutorialModal open={tutorialOpen} onClose={closeTutorial} onFinished={closeTutorial} />
+      ) : null}
     </div>
   );
 }

@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS users (
   is_active INTEGER NOT NULL DEFAULT 1,
   must_change_password INTEGER NOT NULL DEFAULT 0,
   profile_completed INTEGER NOT NULL DEFAULT 0,
+  tutorial_seen INTEGER NOT NULL DEFAULT 0,
   last_login_at TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
@@ -175,6 +176,16 @@ CREATE TABLE IF NOT EXISTS settings (
   value TEXT
 );
 `);
+
+// ترقية قواعد البيانات القديمة: عمود مشاهدة الفيديو التعريفي.
+try {
+  const userColumns = db.prepare('PRAGMA table_info(users)').all();
+  if (!userColumns.some((column) => column.name === 'tutorial_seen')) {
+    db.exec('ALTER TABLE users ADD COLUMN tutorial_seen INTEGER NOT NULL DEFAULT 0');
+  }
+} catch (error) {
+  console.error('[db] تعذر تحديث جدول المستخدمين:', error.message);
+}
 
 function clean(row) {
   if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, '_metadata')) {

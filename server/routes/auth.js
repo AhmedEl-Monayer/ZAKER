@@ -128,6 +128,14 @@ router.get('/me', requireAuth, asyncHandler(async (req, res) => {
   res.json({ user: publicUser(req.user) });
 }));
 
+// يُستدعى مرة واحدة بعد مشاهدة الفيديو التعريفي حتى لا يظهر للطالب مرة أخرى.
+router.post('/tutorial-seen', requireAuth, asyncHandler(async (req, res) => {
+  if (!req.user.tutorial_seen) {
+    run('UPDATE users SET tutorial_seen = 1, updated_at = ? WHERE id = ?', nowIso(), req.user.id);
+  }
+  res.json({ ok: true, user: publicUser({ ...req.user, tutorial_seen: 1 }) });
+}));
+
 router.post('/forgot-password', resetLimiter, asyncHandler(async (req, res) => {
   const nationalId = String(req.body?.nationalId || '').trim();
   if (!/^\d{14}$/.test(nationalId)) {

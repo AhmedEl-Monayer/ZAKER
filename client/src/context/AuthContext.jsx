@@ -77,8 +77,17 @@ export function AuthProvider({ children }) {
     setUser((current) => (typeof next === 'function' ? next(current) : next));
   }, []);
 
+  const markTutorialSeen = useCallback(async () => {
+    setUser((current) => (current ? { ...current, tutorialSeen: true } : current));
+    try {
+      await api('/auth/tutorial-seen', { method: 'POST' });
+    } catch {
+      // لو فشل الحفظ، يكفي أن الفيديو لن يظهر مجدداً في هذه الجلسة.
+    }
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, settings, loading, login, register, logout, refresh, updateUser, setSettings }}>
+    <AuthContext.Provider value={{ user, settings, loading, login, register, logout, refresh, updateUser, markTutorialSeen, setSettings }}>
       {children}
     </AuthContext.Provider>
   );

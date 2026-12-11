@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AtSign, BadgeCheck, CalendarDays, Camera, IdCard, KeyRound, LockKeyhole, Phone, ShieldCheck, UserRound } from 'lucide-react';
+import { AtSign, BadgeCheck, CalendarDays, Camera, IdCard, KeyRound, LockKeyhole, Phone, PlayCircle, ShieldCheck, UserRound } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -7,6 +7,7 @@ import { useFetch } from '../hooks/useFetch.js';
 import { fmtDate, fmtDateTime, roleLabel } from '../lib/format.js';
 import { prepareAvatar } from '../lib/image.js';
 import { Avatar, Badge, Button, Card, ErrorNote, Field, FullLoader, InfoRow, Input, PageHead, SectionTitle } from '../components/ui.jsx';
+import TutorialModal from '../components/TutorialModal.jsx';
 
 export default function Profile() {
   const { updateUser } = useAuth();
@@ -21,6 +22,7 @@ export default function Profile() {
   const [uploading, setUploading] = useState(false);
   const [profileError, setProfileError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [tutorialOpen, setTutorialOpen] = useState(false);
 
   useEffect(() => {
     if (profile) setForm({ fullName: profile.fullName || '', phone: profile.phone || '' });
@@ -179,6 +181,22 @@ export default function Profile() {
             </div>
           </Card>
 
+          {isStudent ? (
+            <Card>
+              <SectionTitle title="دليل الاستخدام" subtitle="شرح سريع للمنصة من التسجيل لحد رفع أول ملخص." />
+              <div className="row between wrap gap-12" style={{ marginTop: 14 }}>
+                <div className="row gap-8" style={{ alignItems: 'center' }}>
+                  <span className="role-card-icon"><PlayCircle size={20} /></span>
+                  <div>
+                    <strong style={{ fontSize: 13 }}>فيديو شرح المنصة</strong>
+                    <div className="tiny muted">دقيقة ونص · بالصوت والصورة</div>
+                  </div>
+                </div>
+                <Button variant="secondary" icon={PlayCircle} onClick={() => setTutorialOpen(true)}>مشاهدة الفيديو</Button>
+              </div>
+            </Card>
+          ) : null}
+
           <Card>
             <SectionTitle title="الأمان" subtitle="غيّر كلمة المرور بشكل دوري لحماية حسابك." />
             <form onSubmit={changePassword} style={{ marginTop: 14 }}>
@@ -201,6 +219,8 @@ export default function Profile() {
           </Card>
         </div>
       </div>
+
+      <TutorialModal open={tutorialOpen} onClose={() => setTutorialOpen(false)} />
     </div>
   );
 }
