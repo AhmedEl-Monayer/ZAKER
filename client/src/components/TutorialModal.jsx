@@ -28,13 +28,13 @@ export default function TutorialModal({ open, onClose, onFinished }) {
     <Modal
       open={open}
       onClose={close}
-      title="فيديو شرح المنصة"
-      subtitle="دقيقة ونص تشرح كل حاجة: التسجيل، المواد، رفع الملخص، والاعتماد."
+      title="دليل الاستخدام"
+      subtitle="في أقل من دقيقتين: كيف تنشئ حسابك، وتنضم إلى مادتك، وترفع أول ملخص معتمد."
       size="lg"
       footer={(
         <div className="tutorial-foot">
-          <span className="tiny muted">تقدر ترجّع الفيديو في أي وقت من الملف الشخصي.</span>
-          <Button icon={PlayCircle} onClick={close}>شاهدت الشرح، يلا نبدأ</Button>
+          <span className="tiny muted">يمكنك إعادة مشاهدة الفيديو في أي وقت من ملفك الشخصي.</span>
+          <Button icon={PlayCircle} onClick={close}>شاهدت الشرح، لنبدأ</Button>
         </div>
       )}
     >

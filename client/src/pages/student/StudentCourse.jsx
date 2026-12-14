@@ -44,7 +44,7 @@ export default function StudentCourse() {
   const tabs = [
     { id: 'overview', label: 'نظرة عامة', icon: LayoutDashboard },
     { id: 'summaries', label: 'الملخصات', icon: FileText, badge: summaries.length || undefined },
-    { id: 'chat', label: 'شات المجموعة', icon: MessagesSquare }
+    { id: 'chat', label: 'محادثة المجموعة', icon: MessagesSquare }
   ];
 
   const currentTab = tabs.some((tab) => tab.id === tabParam) ? tabParam : 'overview';
@@ -103,7 +103,7 @@ export default function StudentCourse() {
           <span><CheckCircle2 size={14} /> {course.approvedCount ?? 0} معتمد</span>
         </div>
         <div className="hero-actions">
-          <Button variant="secondary" size="sm" icon={MessagesSquare} onClick={() => goTab('chat')}>الشات العام</Button>
+          <Button variant="secondary" size="sm" icon={MessagesSquare} onClick={() => goTab('chat')}>المحادثة العامة</Button>
           <Button variant="secondary" size="sm" icon={XCircle} onClick={() => setLeaveOpen(true)}>إلغاء الاشتراك</Button>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function StudentCourse() {
               </p>
               <div className="notice" style={{ marginTop: 16 }}>
                 <ShieldCheck size={17} />
-                <span>الملخصات المعتمدة تظهر لكل الأعضاء. لو أسبوع ناقص، ارفعه من تبويب الملخصات أو اسأل زملاءك في الشات.</span>
+                <span>الملخصات المعتمدة تظهر لكل الأعضاء. إذا كان هناك أسبوع ناقص، ارفعه من تبويب الملخصات أو اسأل زملاءك في المحادثة.</span>
               </div>
             </Card>
 
@@ -151,7 +151,7 @@ export default function StudentCourse() {
           <Card>
             <div className="row between wrap gap-8" style={{ marginBottom: 10 }}>
               <h3 style={{ fontSize: 14, fontWeight: 800 }}>تغطية الأسابيع</h3>
-              <span className="tiny muted">دوس على أي أسبوع ناقص لرفع ملخصه مباشرة</span>
+              <span className="tiny muted">اضغط على أي أسبوع ناقص لرفع ملخصه مباشرة</span>
             </div>
             <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(84px, 1fr))', gap: 8 }}>
               {WEEKS.map((week) => {
@@ -217,7 +217,7 @@ export default function StudentCourse() {
           {course.generalChat ? (
             <ChatPanel chatId={course.generalChat.id} />
           ) : (
-            <EmptyState icon={MessagesSquare} title="لا يوجد شات عام" text="لم يتم إنشاء الشات العام لهذه المجموعة بعد." />
+            <EmptyState icon={MessagesSquare} title="لا توجد محادثة عامة" text="لم تُنشأ محادثة عامة لهذه المجموعة بعد." />
           )}
         </div>
       ) : null}

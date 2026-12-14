@@ -67,7 +67,7 @@ export default function AvailableCourses() {
       <PageHead
         eyebrow="دليل المجموعات"
         title="المجموعات المتاحة"
-        subtitle="مجموعات ينضم إليها الطلاب لرفع ملخصاتهم الأسبوعية والسؤال داخل شات المجموعة."
+        subtitle="مجموعات ينضم إليها الطلاب لرفع ملخصاتهم الأسبوعية والسؤال داخل محادثة المجموعة."
         actions={<Link to="/student/my-courses" className="btn btn-secondary btn-sm"><BookOpen size={15} /> مجموعاتي</Link>}
       />
 

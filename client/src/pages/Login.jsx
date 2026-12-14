@@ -9,10 +9,10 @@ import { Button, ErrorNote, Field, Input } from '../components/ui.jsx';
 import { DEVELOPER_CREDIT, DEVELOPER_NAME_AR } from '../lib/credits.js';
 
 const FEATURES = [
-  { icon: MessagesSquare, text: 'شات لكل مجموعة مادة للسؤال والمناقشة' },
-  { icon: BookOpenCheck, text: 'ملخصات الأسبوع 1 إلى 15 بمراجعة الأدمن' },
-  { icon: Users, text: 'مجموعات مواد ينشئها الأدمن وينضم إليها الطلاب' },
-  { icon: ShieldCheck, text: 'ملخصاتك لا تظهر للطلاب قبل اعتمادها' }
+  { icon: MessagesSquare, text: 'محادثة لكل مادة للسؤال والنقاش' },
+  { icon: BookOpenCheck, text: 'ملخصات الأسابيع من 1 إلى 15 تُراجع قبل النشر' },
+  { icon: Users, text: 'مجموعات مواد تنشئها الإدارة وينضم إليها الطلاب' },
+  { icon: ShieldCheck, text: 'ملخصاتك لا تظهر لزملائك قبل اعتمادها' }
 ];
 
 export default function Login() {
@@ -53,8 +53,8 @@ export default function Login() {
         <div>
           <h2>مساحة أكاديمية واحدة<br /><span>تجمع كل هندسة المنوفية</span></h2>
           <p>
-            اعمل حسابك بنفسك، انضم لمجموعات موادك، وارفع ملخصك أو فيديو شرحك الأسبوعي
-            في خطوات بسيطة — مع مراجعة الأدمن قبل ظهوره للطلاب.
+            أنشئ حسابك بنفسك، وانضم إلى مجموعات موادك، وارفع ملخصك أو فيديو الشرح الأسبوعي
+            في خطوات بسيطة — مع مراجعة الإدارة قبل ظهوره للطلاب.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function Login() {
 
         <div className="auth-hero-foot">
           <span className="dot" />
-          <span>سجّل حسابك بنفسك في دقيقة — بدون انتظار الإدارة</span>
+          <span>أنشئ حسابك بنفسك في دقيقة — دون انتظار الإدارة</span>
         </div>
       </section>
 
@@ -117,7 +117,7 @@ export default function Login() {
           </form>
 
           <div className="auth-foot">
-            حسابك جديد؟ <Link to="/register" className="strong">سجّل بنفسك من هنا</Link> — بياناتك محفوظة ومشفّرة.
+            ليس لديك حساب؟ <Link to="/register" className="strong">أنشئ حسابك من هنا</Link> — بياناتك محفوظة ومشفّرة.
             <br />© {new Date().getFullYear()} {settings.facultyName} · {settings.universityName}
             <br /><span className="dev-credit" dir="ltr">{DEVELOPER_CREDIT}</span>
             <span className="dev-credit">{DEVELOPER_NAME_AR}</span>

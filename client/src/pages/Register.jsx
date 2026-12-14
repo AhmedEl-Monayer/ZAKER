@@ -58,16 +58,16 @@ export default function Register() {
         </div>
 
         <div>
-          <h2>اعمل حسابك في دقيقة<br /><span>وابدأ ارفع ملخصاتك</span></h2>
+          <h2>أنشئ حسابك في دقيقة<br /><span>وابدأ برفع ملخصاتك</span></h2>
           <p>
-            سجّل باسمك ورقمك القومي، وارفع ملخص الأسبوع اللي شرحته. مفيش تعقيد:
-            اختار المادة، اختار الأسبوع، وارفع الملف أو الفيديو أو التسجيل الصوتي.
+            سجّل باسمك ورقمك القومي، وارفع ملخص الأسبوع الذي شرحته. لا تعقيد:
+            اختر المادة، واختر الأسبوع، وارفع الملف أو الفيديو أو التسجيل الصوتي.
           </p>
         </div>
 
         <div className="auth-features">
           <div className="auth-feature"><ShieldCheck size={17} /><span>بياناتك محفوظة ومشفّرة بأمان</span></div>
-          <div className="auth-feature"><LockKeyhole size={17} /><span>بعد التسجيل تقدر تغيّر كلمة المرور فقط</span></div>
+          <div className="auth-feature"><LockKeyhole size={17} /><span>بعد التسجيل يمكنك تغيير كلمة المرور فقط</span></div>
         </div>
 
         <div className="auth-hero-foot">
@@ -97,7 +97,7 @@ export default function Register() {
               />
             </Field>
 
-            <Field label="الرقم القومي" hint="14 رقماً · هتسجل بيه دخولك" required>
+            <Field label="الرقم القومي" hint="14 رقماً · تستخدمه لتسجيل الدخول" required>
               <Input
                 icon={IdCard}
                 value={form.nationalId}
@@ -109,7 +109,7 @@ export default function Register() {
               />
             </Field>
 
-            <Field label="رقم الموبايل" hint="اختياري · للتواصل فقط">
+            <Field label="رقم الهاتف" hint="اختياري · للتواصل فقط">
               <Input
                 icon={Phone}
                 value={form.phone}
@@ -149,7 +149,7 @@ export default function Register() {
 
             <div className="notice warning" style={{ marginBottom: 14 }}>
               <ShieldCheck size={17} />
-              <span>بعد إنشاء الحساب، الاسم والرقم القومي والصورة ثابتة ومش هتقدر تغيّرها. التغيير الوحيد المتاح هو كلمة المرور.</span>
+              <span>بعد إنشاء الحساب، لا يمكن تغيير الاسم أو الرقم القومي أو الصورة. التغيير الوحيد المتاح هو كلمة المرور.</span>
             </div>
 
             {error ? <ErrorNote>{error}</ErrorNote> : null}
@@ -159,7 +159,7 @@ export default function Register() {
             </Button>
 
             <div className="auth-links">
-              <Link to="/login"><ArrowRight size={12} style={{ verticalAlign: '-2px', marginInlineEnd: 4 }} /> عندك حساب؟ سجّل الدخول</Link>
+              <Link to="/login"><ArrowRight size={12} style={{ verticalAlign: '-2px', marginInlineEnd: 4 }} /> لديك حساب؟ سجّل الدخول</Link>
             </div>
           </form>
 

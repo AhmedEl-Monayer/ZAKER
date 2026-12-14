@@ -25,7 +25,7 @@ export default function ChatHub() {
       <PageHead
         eyebrow="مساحات النقاش"
         title="المحادثات"
-        subtitle="شات لكل مجموعة مادة؛ اسأل زملاءك عن الملخص الغائب وتابع النقاشات داخل المجموعة."
+        subtitle="محادثة لكل مجموعة مادة؛ اسأل زملاءك عن الملخص الغائب وتابع النقاشات داخل المجموعة."
       />
 
       <div className="glass card" style={{ padding: 16 }}>
@@ -54,7 +54,7 @@ export default function ChatHub() {
                 </span>
                 <div className="chat-list-body">
                   <div className="row gap-6 wrap">
-                    <strong>شات {chat.courseName}</strong>
+                    <strong>محادثة {chat.courseName}</strong>
                     {chat.isLocked ? <Badge tone="danger" icon={Lock}>مغلق</Badge> : null}
                   </div>
                   <small>

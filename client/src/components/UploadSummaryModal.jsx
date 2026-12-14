@@ -48,8 +48,8 @@ export default function UploadSummaryModal({
   const submit = async (event) => {
     event?.preventDefault?.();
     setError('');
-    if (!courseId) { setError('اختار المادة أولاً'); return; }
-    if (!isEdit && !file) { setError('اختار الملف أو الفيديو أو التسجيل الصوتي'); return; }
+    if (!courseId) { setError('اختر المادة أولاً'); return; }
+    if (!isEdit && !file) { setError('اختر الملف أو الفيديو أو التسجيل الصوتي'); return; }
     if (file) {
       const kind = mediaKind(file.type, file.name);
       const limitMb = kind === 'file' ? docLimitMb : mediaLimitMb;
@@ -89,7 +89,7 @@ export default function UploadSummaryModal({
       open={open}
       onClose={onClose}
       title={isEdit ? 'تعديل الملخص' : 'ارفع ملخصك'}
-      subtitle={isEdit ? 'غيّر الأسبوع أو استبدل الملف. هيرجع للمراجعة تاني.' : 'اختار المادة والأسبوع وارفع الملف — مفيش عنوان أو وصف مطلوب.'}
+      subtitle={isEdit ? 'غيّر الأسبوع أو استبدل الملف. سيعود للمراجعة من جديد.' : 'اختر المادة والأسبوع وارفع الملف — لا حاجة إلى عنوان أو وصف.'}
       size="lg"
       footer={(
         <>
@@ -104,7 +104,7 @@ export default function UploadSummaryModal({
         {!lockedCourse && availableCourses.length === 0 ? (
           <div className="notice warning">
             <Info size={17} />
-            <span>انضم لمادة أولاً من صفحة المجموعات، وبعدها ارفع ملخصك.</span>
+            <span>انضم إلى مادة أولاً من صفحة المجموعات، ثم ارفع ملخصك.</span>
           </div>
         ) : null}
 
@@ -116,7 +116,7 @@ export default function UploadSummaryModal({
               disabled={availableCourses.length === 0}
               required
             >
-              <option value="">اختار المادة</option>
+              <option value="">اختر المادة</option>
               {availableCourses.map((course) => (
                 <option key={course.id} value={course.id}>
                   {course.name} {course.code ? `· ${course.code}` : ''}
@@ -132,7 +132,7 @@ export default function UploadSummaryModal({
         )}
 
         <div>
-          <span className="field-label">الأسبوع اللي اتعمل فيه الشرح <em>*</em></span>
+          <span className="field-label">الأسبوع الذي تم فيه الشرح <em>*</em></span>
           <div className="week-picker" role="group" aria-label="اختيار الأسبوع">
             {WEEKS.map((item) => (
               <button
@@ -146,7 +146,7 @@ export default function UploadSummaryModal({
               </button>
             ))}
           </div>
-          <span className="field-hint">دوس على رقم الأسبوع اللي الملخص أو الفيديو بيغطيه.</span>
+          <span className="field-hint">اضغط على رقم الأسبوع الذي يغطيه الملخص أو الفيديو.</span>
         </div>
 
         <Field
@@ -158,15 +158,15 @@ export default function UploadSummaryModal({
             file={file}
             onChange={setFile}
             accept={ACCEPT}
-            label={isEdit ? 'اختار ملف بديل لو حابب' : 'دوس هنا واختار الملف أو الفيديو أو التسجيل'}
+            label={isEdit ? 'اختر ملفاً بديلاً إن رغبت' : 'اضغط هنا واختر الملف أو الفيديو أو التسجيل'}
           />
         </Field>
 
         <div className="notice">
           <FileUp size={17} />
           <span>
-            هيتسجل تلقائياً باسم: <strong>ملخص {currentCourseName || 'المادة المختارة'} - الأسبوع {week}</strong>.
-            لو رفعت تاني لنفس الأسبوع، الملف الجديد بيستبدل القديم ويرجع للمراجعة.
+            سيُسجَّل تلقائياً باسم: <strong>ملخص {currentCourseName || 'المادة المختارة'} - الأسبوع {week}</strong>.
+            وإذا أعدت الرفع لنفس الأسبوع، سيحل الملف الجديد محل القديم ويعود للمراجعة.
           </span>
         </div>
 

@@ -103,7 +103,7 @@ export default function Profile() {
       {isStudent ? (
         <div className="notice">
           <ShieldCheck size={17} />
-          <span>الاسم والرقم القومي والصورة بيتسجلوا مرة واحدة وقت إنشاء الحساب. لو فيه خطأ في بياناتك، تواصل مع إدارة المنصة. تقدر تغيّر كلمة المرور في أي وقت من قسم الأمان.</span>
+          <span>تُسجَّل الاسم والرقم القومي والصورة مرة واحدة عند إنشاء الحساب. إذا كان هناك خطأ في بياناتك، تواصل مع إدارة المنصة. ويمكنك تغيير كلمة المرور في أي وقت من قسم الأمان.</span>
         </div>
       ) : null}
 
@@ -138,7 +138,7 @@ export default function Profile() {
           <Card>
             <SectionTitle
               title="البيانات الأساسية"
-              subtitle={isStudent ? 'بياناتك المسجلة وقت إنشاء الحساب.' : 'تظهر لزملائك في المواد المشتركة.'}
+              subtitle={isStudent ? 'بياناتك المسجلة عند إنشاء الحساب.' : 'تظهر لزملائك في المواد المشتركة.'}
             />
             {isStudent ? (
               <div style={{ marginTop: 10 }}>
@@ -183,13 +183,13 @@ export default function Profile() {
 
           {isStudent ? (
             <Card>
-              <SectionTitle title="دليل الاستخدام" subtitle="شرح سريع للمنصة من التسجيل لحد رفع أول ملخص." />
+              <SectionTitle title="دليل الاستخدام" subtitle="شرح سريع للمنصة من التسجيل حتى رفع أول ملخص." />
               <div className="row between wrap gap-12" style={{ marginTop: 14 }}>
                 <div className="row gap-8" style={{ alignItems: 'center' }}>
                   <span className="role-card-icon"><PlayCircle size={20} /></span>
                   <div>
-                    <strong style={{ fontSize: 13 }}>فيديو شرح المنصة</strong>
-                    <div className="tiny muted">دقيقة ونص · بالصوت والصورة</div>
+                    <strong style={{ fontSize: 13 }}>فيديو دليل الاستخدام</strong>
+                    <div className="tiny muted">أقل من دقيقتين · بالصوت والصورة</div>
                   </div>
                 </div>
                 <Button variant="secondary" icon={PlayCircle} onClick={() => setTutorialOpen(true)}>مشاهدة الفيديو</Button>
@@ -198,7 +198,7 @@ export default function Profile() {
           ) : null}
 
           <Card>
-            <SectionTitle title="الأمان" subtitle="غيّر كلمة المرور بشكل دوري لحماية حسابك." />
+            <SectionTitle title="الأمان" subtitle="غيّر كلمة المرور دورياً لحماية حسابك." />
             <form onSubmit={changePassword} style={{ marginTop: 14 }}>
               <div className="form-grid">
                 <Field label="كلمة المرور الحالية" required className="span-2">

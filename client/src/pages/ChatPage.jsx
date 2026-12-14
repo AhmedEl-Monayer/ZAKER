@@ -45,7 +45,7 @@ export default function ChatPage() {
     <div className="page">
       <PageHead
         eyebrow="محادثة"
-        title={chat ? `شات ${chat.courseName}` : 'المحادثة'}
+        title={chat ? `محادثة ${chat.courseName}` : 'المحادثة'}
         subtitle={chat ? `${chat.courseName}${chat.courseCode ? ` · ${chat.courseCode}` : ''}` : 'جارٍ تحميل بيانات المحادثة...'}
         actions={(
           <Link to="/chats" className="btn btn-ghost btn-sm">
@@ -76,7 +76,7 @@ export default function ChatPage() {
               <div className="info-row">
                 <span className="info-icon"><ShieldCheck size={16} /></span>
                 <span className="info-label">النوع</span>
-                <span className="info-value">{MODE_LABEL[chat.writeMode] || 'شات المجموعة'}</span>
+                <span className="info-value">{MODE_LABEL[chat.writeMode] || 'محادثة المجموعة'}</span>
               </div>
               <Badge tone={chat.isLocked ? 'danger' : chat.canWrite ? 'success' : 'warning'} icon={chat.isLocked ? undefined : ShieldCheck}>
                 {chat.isLocked ? 'المحادثة مغلقة' : chat.canWrite ? 'يمكنك المشاركة' : 'قراءة فقط'}
@@ -121,7 +121,7 @@ export default function ChatPage() {
         onConfirm={removeMember}
         loading={removing}
         title="إزالة الطالب من المجموعة"
-        message={`سيتم إخراج ${removeTarget?.fullName || 'الطالب'} من هذه المجموعة وسيفقد الوصول إلى ملخصاتها وشاتها. هل تريد المتابعة؟`}
+        message={`سيتم إخراج ${removeTarget?.fullName || 'الطالب'} من هذه المجموعة وسيفقد الوصول إلى ملخصاتها ومحادثاتها. هل ترغب في المتابعة؟`}
         confirmLabel="إزالة الطالب"
       />
     </div>

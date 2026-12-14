@@ -57,7 +57,7 @@ export default function StudentDashboard() {
       <PageHead
         eyebrow="لوحة الطالب"
         title={`${greeting()}، ${user?.fullName?.split(' ')[0] || 'طالب'}`}
-        subtitle="ارفع ملخص الأسبوع في خطوة واحدة: اختار الأسبوع والملف، والباقي علينا."
+        subtitle="ارفع ملخص الأسبوع في خطوة واحدة: اختر الأسبوع والملف، والباقي علينا."
         actions={(
           <>
             <button type="button" className="btn btn-primary btn-sm" onClick={() => setUpload({})}>
@@ -72,11 +72,11 @@ export default function StudentDashboard() {
         <div className="dashboard-progress-head">
           <div>
             <span className="eyebrow">تقدمك في الأسابيع</span>
-            <h3>{totalWeeks ? `غطّيت ${coveredWeeks} من ${totalWeeks} أسبوع` : 'ابدأ بمجموعتك الأولى'}</h3>
+            <h3>{totalWeeks ? `أنجزت ${coveredWeeks} من ${totalWeeks} أسبوع` : 'ابدأ بمجموعتك الأولى'}</h3>
             <p className="tiny muted">
               {totalWeeks
-                ? (stats.missing ? `فاضل ${stats.missing} أسبوع تقدر ترفعهم في أي وقت.` : 'كل الأسابيع مغطّاة — شغل ممتاز!')
-                : 'انضم لمجموعة مادة وابدأ برفع أول ملخص بسهولة.'}
+                ? (stats.missing ? `تبقّى ${stats.missing} أسبوع يمكنك رفعها في أي وقت.` : 'كل الأسابيع مغطّاة — عمل ممتاز!')
+                : 'انضم إلى مجموعة مادة وابدأ برفع أول ملخص بسهولة.'}
             </p>
           </div>
           {totalWeeks ? (
@@ -101,7 +101,7 @@ export default function StudentDashboard() {
         <Card>
           <SectionTitle
             title="أسابيع تحتاج ملخصاً"
-            subtitle="دوس على أي أسبوع وارفع ملفه فوراً."
+            subtitle="اضغط على أي أسبوع وارفع ملفه فوراً."
             action={<Link to="/student/summaries" className="btn btn-ghost btn-sm">كل الملخصات</Link>}
           />
           <div className="col gap-8" style={{ marginTop: 14 }}>
@@ -110,7 +110,7 @@ export default function StudentDashboard() {
                 compact
                 icon={CheckCircle2}
                 title="لا توجد أسابيع ناقصة"
-                text="أحسنت! غطّيت كل الأسابيع المطلوبة في مجموعاتك."
+                text="أحسنت! أنجزت كل الأسابيع المطلوبة في مجموعاتك."
               />
             ) : missingPreview.map((item) => (
               <button
@@ -144,7 +144,7 @@ export default function StudentDashboard() {
         <Card>
           <SectionTitle
             title="مجموعاتي"
-            subtitle="افتح المجموعة لمتابعة ملخصاتها وشاتها."
+            subtitle="افتح المجموعة لمتابعة ملخصاتها ومحادثاتها."
             action={<Link to="/student/my-courses" className="btn btn-ghost btn-sm">كل المجموعات</Link>}
           />
           <div className="col gap-8" style={{ marginTop: 14 }}>

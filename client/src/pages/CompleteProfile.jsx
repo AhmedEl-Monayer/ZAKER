@@ -69,7 +69,7 @@ export default function CompleteProfile() {
           <h1>استكمل ملفك الشخصي</h1>
           <p className="auth-sub">
             أهلاً {profile?.fullName}. قبل استخدام المنصة نحتاج صورة شخصية ورقم هاتف صحيح،
-            حتى يتعرف عليك أدمناء المجموعات وزملاؤك بسهولة.
+            حتى يتعرّف عليك مسؤولو المجموعات وزملاؤك بسهولة.
           </p>
 
           <form onSubmit={save}>
@@ -89,7 +89,7 @@ export default function CompleteProfile() {
                   <Field label="الاسم الكامل" required className="span-2">
                     <Input icon={UserRound} value={form.fullName} onChange={update('fullName')} placeholder="الاسم كما في شؤون الطلاب" required />
                   </Field>
-                  <Field label="رقم الهاتف" hint="سيظهر لأدمناء المجموعات للتواصل الأكاديمي فقط" required>
+                  <Field label="رقم الهاتف" hint="سيظهر لمسؤولي المجموعات للتواصل الأكاديمي فقط" required>
                     <Input icon={Phone} value={form.phone} onChange={update('phone')} placeholder="01xxxxxxxxx" inputMode="tel" required />
                   </Field>
                   <Field label="اسم المستخدم">

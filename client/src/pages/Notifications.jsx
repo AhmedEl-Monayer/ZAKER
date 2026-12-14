@@ -71,7 +71,7 @@ export default function Notifications() {
         actions={(
           <>
             <Button variant="ghost" icon={CheckCheck} onClick={markAllRead} disabled={!unread}>تعليم الكل كمقروء</Button>
-            <Button variant="ghost" icon={Trash2} loading={busy} onClick={clearRead}>حذف المقروء</Button>
+            <Button variant="ghost" icon={Trash2} loading={busy} onClick={clearRead}>حذف المقروءة</Button>
           </>
         )}
       />
@@ -80,7 +80,7 @@ export default function Notifications() {
         <div className="row between wrap gap-12">
           <div className="chip-tabs">
             <button className={`chip ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>الكل ({notifications.length})</button>
-            <button className={`chip ${filter === 'unread' ? 'active' : ''}`} onClick={() => setFilter('unread')}>غير المقروء ({unread})</button>
+            <button className={`chip ${filter === 'unread' ? 'active' : ''}`} onClick={() => setFilter('unread')}>غير المقروءة ({unread})</button>
           </div>
           <span className="tiny muted">تُحدَّث الإشعارات تلقائياً أثناء استخدامك للمنصة</span>
         </div>

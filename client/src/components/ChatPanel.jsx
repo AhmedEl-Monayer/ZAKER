@@ -119,7 +119,7 @@ export default function ChatPanel({ chatId }) {
     );
   }
 
-  const title = `شات ${chat.courseName}`;
+  const title = `محادثة ${chat.courseName}`;
   const subtitle = `${chat.courseName}${chat.courseCode ? ` · ${chat.courseCode}` : ''}`;
   const readOnlyReason = chat.isLocked
     ? 'المحادثة مغلقة مؤقتاً بواسطة إدارة المجموعة.'
