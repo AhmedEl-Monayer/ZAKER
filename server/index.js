@@ -115,6 +115,7 @@ app.get('/api/events', requireAuth, (req, res) => {
     Connection: 'keep-alive',
     'X-Accel-Buffering': 'no'
   });
+  res.flushHeaders?.();
   res.write('retry: 3000\n\n');
   res.write(`event: ready\ndata: ${JSON.stringify({ userId: req.user.id })}\n\n`);
   const remove = addEventClient(req.user.id, res);
@@ -124,7 +125,7 @@ app.get('/api/events', requireAuth, (req, res) => {
     } catch {
       // ignore
     }
-  }, 25000);
+  }, 15000);
   req.on('close', () => {
     clearInterval(heartbeat);
     remove();

@@ -4,13 +4,14 @@ import { chatAudienceIds } from './access.js';
 const clients = new Map();
 
 export function addEventClient(userId, res) {
-  if (!clients.has(userId)) clients.set(userId, new Set());
-  clients.get(userId).add(res);
+  const id = Number(userId);
+  if (!clients.has(id)) clients.set(id, new Set());
+  clients.get(id).add(res);
   return () => {
-    const set = clients.get(userId);
+    const set = clients.get(id);
     if (!set) return;
     set.delete(res);
-    if (set.size === 0) clients.delete(userId);
+    if (set.size === 0) clients.delete(id);
   };
 }
 
@@ -31,7 +32,7 @@ export function broadcastChat(chatId, event, payload, excludeUserId = null) {
   const chat = get('SELECT * FROM chats WHERE id = ?', chatId);
   if (!chat) return;
   for (const userId of chatAudienceIds(chat)) {
-    if (excludeUserId && userId === excludeUserId) continue;
+    if (excludeUserId && Number(userId) === Number(excludeUserId)) continue;
     sendToUser(userId, event, payload);
   }
 }

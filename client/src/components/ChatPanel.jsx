@@ -23,6 +23,7 @@ export default function ChatPanel({ chatId }) {
   const [saving, setSaving] = useState(false);
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
+  const lastIdRef = useRef(0);
 
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -44,8 +45,52 @@ export default function ChatPanel({ chatId }) {
     setChat(null);
     setMessages([]);
     setText('');
+    lastIdRef.current = 0;
     load();
   }, [chatId, load]);
+
+  // Keep the last seen id up to date so polling only asks for what is new.
+  useEffect(() => {
+    const last = messages.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0);
+    if (last > lastIdRef.current) lastIdRef.current = last;
+  }, [messages]);
+
+  // Polling is the reliable path: SSE can be dropped by hosting proxies or
+  // land on a different server instance than the one holding the open stream.
+  const poll = useCallback(async () => {
+    if (document.hidden) return;
+    try {
+      const data = await api(`/chats/${chatId}/messages?after=${lastIdRef.current}&limit=200`);
+      if (data.chat) {
+        setChat(data.chat);
+        setMode(data.chat.writeMode);
+        setLocked(data.chat.isLocked);
+      }
+      const incoming = data.messages || [];
+      if (incoming.length) {
+        setMessages((current) => {
+          const seen = new Set(current.map((item) => Number(item.id)));
+          const fresh = incoming.filter((item) => !seen.has(Number(item.id)));
+          if (!fresh.length) return current;
+          const merged = [...current, ...fresh].slice(-200);
+          lastIdRef.current = merged.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0);
+          return merged;
+        });
+      }
+    } catch {
+      // transient failures are fine — the next tick retries
+    }
+  }, [chatId]);
+
+  useEffect(() => {
+    const timer = setInterval(poll, 4000);
+    const onVisible = () => { if (!document.hidden) poll(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [poll]);
 
   useEffect(() => {
     const element = bodyRef.current;

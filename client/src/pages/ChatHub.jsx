@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, GraduationCap, Lock, MessagesSquare, Search } from 'lucide-react';
 import { useFetch } from '../hooks/useFetch.js';
@@ -6,7 +6,7 @@ import { relativeTime } from '../lib/format.js';
 import { Avatar, Badge, EmptyState, FullLoader, PageHead, SearchInput } from '../components/ui.jsx';
 
 export default function ChatHub() {
-  const { data, loading, error } = useFetch('/chats/mine');
+  const { data, loading, error, reload } = useFetch('/chats/mine');
   const [query, setQuery] = useState('');
 
   const chats = data?.chats || [];
@@ -17,6 +17,19 @@ export default function ChatHub() {
       .filter(Boolean)
       .some((value) => String(value).toLowerCase().includes(q));
   }), [chats, query]);
+
+  // Keep the chat list fresh even when the live stream is interrupted.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (!document.hidden) reload({ silent: true });
+    }, 8000);
+    const onVisible = () => { if (!document.hidden) reload({ silent: true }); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [reload]);
 
   if (loading) return <FullLoader label="جارٍ تحميل محادثاتك..." />;
 
